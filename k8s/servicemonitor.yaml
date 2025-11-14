@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: devops-full-demo-servicemonitor
+  namespace: monitoring
+  labels:
+    release: monitoring      # must match your kube-prometheus-stack release
+spec:
+  namespaceSelector:
+    matchNames:
+      - devops-demo
+  selector:
+    matchLabels:
+      app: devops-full-demo
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+

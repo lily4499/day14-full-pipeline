@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: devops-full-demo-rules
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: devops-full-demo.rules
+      rules:
+        - alert: DevopsFullDemoDown
+          expr: kube_deployment_status_replicas_available{
+                  deployment="devops-full-demo",
+                  namespace="devops-demo"
+                } < 1
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "devops-full-demo has no available replicas"
+            description: "Deployment devops-full-demo in namespace devops-demo has 0 available replicas for more than 1 minute."
+
