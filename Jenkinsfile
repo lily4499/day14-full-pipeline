@@ -59,7 +59,7 @@ pipeline {
                   kubectl create namespace ${K8S_NAMESPACE} --dry-run=client -o yaml | kubectl apply -f -
 
                   echo "Applying Deployment + Service with correct image..."
-                  sed "s|DOCKERHUB_USER/devops-full-demo:latest|${IMAGE_NAME}|g" k8s/deployment.yaml | kubectl apply -f -
+                  sed "s|laly9999/devops-full-demo:latest|${IMAGE_NAME}|g" k8s/deployment.yaml | kubectl apply -f -
 
                   echo "Applying ServiceMonitor and PrometheusRule (alerts)..."
                   kubectl apply -f k8s/servicemonitor.yaml
